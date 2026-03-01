@@ -1,0 +1,12 @@
+<% content_for :title, "Editando avaliação" %>
+
+<h1>Editando avaliação</h1>
+
+<%= render "form", avaliacao: @avaliacao %>
+
+<br>
+
+<div>
+  <%= link_to "Mostrar esta avaliação", @avaliacao %> |
+  <%= link_to "Voltar para Avaliações", avaliacaos_path %>
+</div>

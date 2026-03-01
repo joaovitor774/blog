@@ -1,0 +1,33 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="m-0"><%= @avaliacao.titulo %></h1>
+
+  <div class="d-flex gap-2">
+    <%= link_to "Editar", edit_avaliacao_path(@avaliacao), class: "btn btn-outline-secondary" %>
+    <%= link_to "Voltar", avaliacaos_path, class: "btn btn-outline-primary" %>
+  </div>
+</div>
+
+<% if @avaliacao.capa.attached? %>
+  <div class="mb-3">
+    <%= image_tag @avaliacao.capa,
+          class: "img-fluid rounded shadow-sm",
+          style: "max-height: 380px;" %>
+  </div>
+<% end %>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <p class="text-muted mb-2">
+      Autor: <strong><%= @avaliacao.autor %></strong>
+    </p>
+
+    <p class="mb-3">
+      <span class="badge text-bg-secondary">
+        Nota: <%= @avaliacao.nota %>
+      </span>
+    </p>
+
+    <h5>Descrição</h5>
+    <p class="mb-0"><%= simple_format(@avaliacao.descricao) %></p>
+  </div>
+</div>

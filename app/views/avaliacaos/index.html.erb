@@ -1,0 +1,41 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Avaliacaos" %>
+
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="m-0">Avaliações</h1>
+  <%= link_to "Nova avaliação", new_avaliacao_path, class: "btn btn-primary" %>
+</div>
+
+<div class="row g-3">
+  <% @avaliacaos.each do |avaliacao| %>
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card h-100 shadow-sm">
+      <% if avaliacao.capa.attached? %>
+  <%= image_tag avaliacao.capa, class: "card-img-top", style: "height: 220px; object-fit: cover;" %>
+<% end %>
+        <div class="card-body">
+          <h5 class="card-title mb-1"><%= avaliacao.titulo %></h5>
+          <div class="text-muted mb-2"><%= avaliacao.autor %></div>
+
+          <span class="badge text-bg-secondary mb-3">Nota: <%= avaliacao.nota %></span>
+
+          <p class="card-text">
+            <%= truncate(avaliacao.descricao.to_s, length: 120) %>
+          </p>
+        </div>
+
+        <div class="card-footer bg-white border-0 pt-0 pb-3 px-3">
+          <div class="d-flex gap-2">
+            <%= link_to "Ver", avaliacao, class: "btn btn-sm btn-outline-primary" %>
+            <%= link_to "Editar", edit_avaliacao_path(avaliacao), class: "btn btn-sm btn-outline-secondary" %>
+            <%= button_to "Excluir", avaliacao, method: :delete,
+                  data: { turbo_confirm: "Tem certeza?" },
+                  class: "btn btn-sm btn-outline-danger" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

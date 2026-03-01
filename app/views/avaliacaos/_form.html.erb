@@ -1,0 +1,13 @@
+<%= simple_form_for(avaliacao) do |f| %>
+  <%= f.input :titulo %>
+  <%= f.input :autor %>
+  <%= f.input :nota, collection: 0..10, prompt: "Escolha a nota" %>
+  <%= f.input :descricao %>
+
+  <%= f.input :capa, as: :file, label: "Capa do livro" %>
+
+  <div class="mt-3">
+    <%= f.button :submit, "Salvar avaliação", class: "btn btn-primary" %>
+    <%= link_to "Cancelar", avaliacaos_path, class: "btn btn-outline-secondary ms-2" %>
+  </div>
+<% end %>

@@ -1,0 +1,12 @@
+class CreateAvaliacaos < ActiveRecord::Migration[8.1]
+  def change
+    create_table :avaliacaos do |t|
+      t.string :titulo
+      t.string :autor
+      t.integer :nota
+      t.text :descricao
+
+      t.timestamps
+    end
+  end
+end
